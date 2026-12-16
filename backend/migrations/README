@@ -1,0 +1,10 @@
+Configuration Alembic monobase pour PostgreSQL.
+
+Les migrations utilisent les métadonnées SQLAlchemy des modèles présents
+dans `app/models` et la connexion construite dans `app/db/session.py`.
+
+Depuis le dossier `backend`, les commandes utiles sont :
+
+* `alembic revision --autogenerate -m "description"` pour créer une migration.
+* `alembic upgrade head` pour appliquer toutes les migrations disponibles.
+* `alembic downgrade -1` pour annuler la dernière migration.

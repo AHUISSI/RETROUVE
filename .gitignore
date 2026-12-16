@@ -1,0 +1,64 @@
+
+# ==================================
+# SECRETS ET CONFIGURATIONS PRIVEES
+# ==================================
+.env
+.env.*
+!.env.example
+
+# ==================================
+# BACKEND PYTHON
+# ==================================
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# ==================================
+# DONNEES UTILISATEURS
+# ==================================
+/backend/uploads/
+
+# ==================================
+# FRONTEND REACT / VITE
+# ==================================
+node_modules/
+dist/
+.vite/
+
+# ==================================
+# BASES DE DONNEES LOCALES
+# ==================================
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.backup
+
+# ==================================
+# LOGS
+# ==================================
+*.log
+logs/
+
+# ==================================
+# EDITEURS
+# ==================================
+.vscode/
+.idea/
+
+# ==================================
+# FICHIERS TEMPORAIRES
+# ==================================
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
