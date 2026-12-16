@@ -1,4 +1,5 @@
 
+/* Centre de notifications : lecture globale, lecture individuelle et suppression. */
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -495,3 +496,4 @@ function Notifications() {
 }
 
 export default Notifications;
+/* Centre de notifications : lecture globale, lecture individuelle et suppression. */

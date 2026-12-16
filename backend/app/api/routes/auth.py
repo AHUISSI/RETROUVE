@@ -1,4 +1,6 @@
 
+"""Routes d'inscription, de connexion et de gestion du profil."""
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -31,6 +33,8 @@ def register_user(
     user_data: UserCreate,
     db: Session = Depends(get_db)
 ):
+    """Crée un compte après vérification de l'unicité de l'adresse email."""
+
     existing_user = db.query(User).filter(
         User.email == user_data.email
     ).first()
@@ -72,6 +76,8 @@ def login_user(
     user_data: UserLogin,
     db: Session = Depends(get_db)
 ):
+    """Authentifie l'utilisateur et retourne un jeton JWT."""
+
     user = db.query(User).filter(
         User.email == user_data.email
     ).first()
@@ -105,6 +111,8 @@ def login_user(
 def get_my_profile(
     current_user: User = Depends(get_current_user)
 ):
+    """Retourne le profil de l'utilisateur authentifié."""
+
     return current_user
 
 
@@ -114,6 +122,8 @@ def update_my_profile(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
+    """Modifie les champs du profil autorisés par le schéma Pydantic."""
+
     updates = profile_data.model_dump(exclude_unset=True)
 
     if not updates:
@@ -174,6 +184,7 @@ def change_my_password(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
+    """Vérifie l'ancien mot de passe puis remplace son hash."""
     if not verify_password(
         password_data.current_password,
         current_user.password_hash

@@ -1,3 +1,4 @@
+/* Configuration Vite pour React avec plugin JSX moderne. */
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 

@@ -1,4 +1,5 @@
 
+/* Page d'accueil : présentation publique de RETROUVE et navigation principale. */
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -334,3 +335,4 @@ function App() {
 }
 
 export default App;
+/* Page d'accueil : présentation publique de RETROUVE et navigation principale. */

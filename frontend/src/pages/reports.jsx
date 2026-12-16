@@ -1,4 +1,5 @@
 
+/* Gestion des signalements : filtrage, changement de statut et suppression. */
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import {
@@ -448,3 +449,4 @@ function Reports() {
 }
 
 export default Reports;
+/* Gestion des signalements : filtrage, changement de statut et suppression. */

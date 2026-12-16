@@ -1,4 +1,5 @@
 
+/* Page de connexion : valide les identifiants et mémorise le jeton JWT. */
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, ShieldCheck } from "lucide-react";

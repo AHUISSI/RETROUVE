@@ -1,4 +1,5 @@
 
+/* Page d'inscription : crée un compte puis redirige vers la connexion. */
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, UserPlus } from "lucide-react";
@@ -155,3 +156,4 @@ function Register() {
 }
 
 export default Register;
+/* Page d'inscription : crée un compte puis redirige vers la connexion. */

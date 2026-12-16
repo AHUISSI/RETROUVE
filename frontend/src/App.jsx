@@ -1,4 +1,5 @@
 
+/* Routeur principal : définit les pages publiques, protégées et les redirections. */
 import {
   BrowserRouter,
   Routes,
@@ -19,6 +20,7 @@ import Notifications from "./pages/notifications.jsx";
 import Settings from "./pages/settings.jsx";
 
 function ProtectedRoute({ children }) {
+  // Les pages privées exigent un jeton conservé dans le navigateur.
   const location = useLocation();
   const token = localStorage.getItem("access_token");
 

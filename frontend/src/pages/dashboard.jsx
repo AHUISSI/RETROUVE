@@ -1,4 +1,5 @@
 
+/* Tableau de bord propriétaire : résumé des objets, signalements et notifications. */
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
@@ -526,3 +527,4 @@ function Dashboard() {
 }
 
 export default Dashboard;
+/* Tableau de bord propriétaire : résumé des objets, signalements et notifications. */

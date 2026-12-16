@@ -1,4 +1,5 @@
 
+/* Paramètres du compte : modification du profil et du mot de passe. */
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -451,3 +452,4 @@ function Settings() {
 }
 
 export default Settings;
+/* Paramètres du compte : modification du profil et du mot de passe. */

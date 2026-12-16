@@ -1,4 +1,5 @@
 
+/* Création d'objet : collecte les informations et télécharge une photo valide. */
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -252,3 +253,4 @@ function NewItem() {
 }
 
 export default NewItem;
+/* Création d'objet : collecte les informations et télécharge une photo valide. */

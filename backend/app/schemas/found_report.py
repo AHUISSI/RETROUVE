@@ -8,6 +8,8 @@ from pydantic import BaseModel, Field
 
 
 class PublicItemResponse(BaseModel):
+    """Informations visibles sur la fiche publique d'un objet."""
+
     name: str
     category: str
     description: str | None
@@ -15,6 +17,8 @@ class PublicItemResponse(BaseModel):
 
 
 class FoundReportCreate(BaseModel):
+    """Informations soumises par une personne ayant retrouvé l'objet."""
+
     finder_name: str = Field(min_length=2, max_length=150)
     finder_contact: str = Field(min_length=5, max_length=255)
     message: str = Field(min_length=5, max_length=2000)
@@ -22,16 +26,21 @@ class FoundReportCreate(BaseModel):
 
 
 class FoundReportResponse(BaseModel):
+    """Réponse confirmant l'enregistrement d'un signalement."""
+
     id: str
     status: str
     message: str
 
 
 class FoundReportStatusUpdate(BaseModel):
+    """Statut autorisé lors de la mise à jour d'un signalement."""
+
     status: Literal["pending", "in_progress", "recovered"]
 
 
 class FoundReportManagementResponse(BaseModel):
+    """Signalement enrichi pour l'interface de gestion propriétaire."""
     id: str
     item_id: str
     item_name: str

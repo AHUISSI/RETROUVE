@@ -369,6 +369,8 @@ async def create_item(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
+    """Valide et sauvegarde une photo, puis crée l'objet."""
+
     contents, image_format = await validate_image(photo)
 
     extension = ALLOWED_FORMATS[image_format]
@@ -414,6 +416,8 @@ def get_my_items(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
+    """Liste les objets du propriétaire selon leur date de création."""
+
     return db.query(Item).filter(
         Item.user_id == current_user.id
     ).order_by(Item.created_at.desc()).all()
@@ -428,6 +432,8 @@ def get_item(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
+    """Retourne un objet appartenant à l'utilisateur courant."""
+
     item = db.query(Item).filter(
         Item.id == item_id,
         Item.user_id == current_user.id
@@ -455,6 +461,8 @@ async def update_item(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
+    """Met à jour les informations d'un objet et remplace sa photo si nécessaire."""
+
     item = db.query(Item).filter(
         Item.id == item_id,
         Item.user_id == current_user.id
@@ -518,6 +526,8 @@ def delete_item(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
+    """Supprime un objet et sa photo locale après validation propriétaire."""
+
     item = db.query(Item).filter(
         Item.id == item_id,
         Item.user_id == current_user.id
@@ -561,6 +571,8 @@ def generate_item_qrcode(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
+    """Génère un QR code PNG vers la fiche publique de l'objet."""
+
     item = db.query(Item).filter(
         Item.id == item_id,
         Item.user_id == current_user.id
@@ -616,6 +628,7 @@ def get_item_reports(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
+    """Liste les signalements reçus pour un objet précis."""
     item = db.query(Item).filter(
         Item.id == item_id,
         Item.user_id == current_user.id

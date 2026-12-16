@@ -1,3 +1,4 @@
+"""Sécurité des mots de passe et dépendance d'authentification."""
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerifyMismatchError
@@ -14,10 +15,14 @@ password_hasher = PasswordHasher()
 
 
 def hash_password(password: str) -> str:
+    """Produit un hash Argon2 du mot de passe."""
+
     return password_hasher.hash(password)
 
 
 def verify_password(password: str, hashed_password: str) -> bool:
+    """Vérifie un mot de passe contre son hash Argon2."""
+
     try:
         return password_hasher.verify(hashed_password, password)
     except (VerifyMismatchError, InvalidHashError):
