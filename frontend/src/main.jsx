@@ -1,3 +1,4 @@
+/* Point d'entrée React : monte l'application dans la racine HTML. */
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";

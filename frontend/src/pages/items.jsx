@@ -1,4 +1,5 @@
 
+/* Gestion des objets : consultation, modification, suppression et QR codes. */
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -571,3 +572,4 @@ function Items() {
 }
 
 export default Items;
+/* Gestion des objets : consultation, modification, suppression et QR codes. */

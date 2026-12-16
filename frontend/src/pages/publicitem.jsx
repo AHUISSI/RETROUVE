@@ -1,4 +1,5 @@
 
+/* Fiche publique : affiche un objet par QR token et permet un signalement. */
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
@@ -11,8 +12,7 @@ import {
   Package,
   CheckCircle2,
   AlertCircle,
-  LoaderCircle,
-  ArrowLeft
+  LoaderCircle
 } from "lucide-react";
 
 const API_URL = "http://127.0.0.1:8000";
@@ -315,3 +315,4 @@ function PublicItem() {
 }
 
 export default PublicItem;
+/* Fiche publique : affiche un objet par QR token et permet un signalement. */

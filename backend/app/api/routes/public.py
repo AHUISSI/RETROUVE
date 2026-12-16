@@ -27,6 +27,8 @@ def get_public_item(
     qr_token: str,
     db: Session = Depends(get_db)
 ):
+    """Retourne les informations publiques d'un objet actif."""
+
     item = db.query(Item).filter(
         Item.qr_token == qr_token,
         Item.status == "active"
@@ -51,6 +53,7 @@ def create_found_report(
     report_data: FoundReportCreate,
     db: Session = Depends(get_db)
 ):
+    """Enregistre un signalement trouvé et crée sa notification."""
     item = db.query(Item).filter(
         Item.qr_token == qr_token,
         Item.status == "active"
